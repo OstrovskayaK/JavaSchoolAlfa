@@ -2,14 +2,29 @@ package homework19;
 
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import com.codeborne.selenide.Configuration;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 
 public class TasteOfUi {
 
+
+    @BeforeAll
+
+    static void setup() {
+        Configuration.browser = "chrome";
+        Configuration.headless = false;
+        Configuration.pageLoadStrategy = "none";
+        Configuration.timeout = 50000;
+    }
+
+
     @Test
+    @Order(2)
     public void successfulAuthorization() {
 
         Selenide.open("https://the-internet.herokuapp.com/");
@@ -35,9 +50,9 @@ public class TasteOfUi {
         logoutButton.shouldBe(visible);
         logoutButton.click();
         pageTitle.shouldHave(text("Login Page"));
-
     }
     @Test
+    @Order(3)
     public void unsuccessfulAuthorization() {
 
         Selenide.open("https://the-internet.herokuapp.com/");
@@ -50,7 +65,6 @@ public class TasteOfUi {
         SelenideElement loginBadResultText = Selenide.$x("//div[@class='flash error']");
 
 
-
         formAuthenticationButton.click();
         elementalSeleniumLink.shouldBe(visible);
         inputFieldUsername.setValue("admin");
@@ -58,6 +72,5 @@ public class TasteOfUi {
         inputFieldPassword.setValue("1234");
         loginButton.click();
         loginBadResultText.shouldHave(text("Your username is invalid!"));
-
     }
 }
