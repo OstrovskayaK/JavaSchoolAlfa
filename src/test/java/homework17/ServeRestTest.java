@@ -1,6 +1,9 @@
 package homework17;
 
+import homework17.models.Usuario;
 import homework17.steps.Hooks;
+import lombok.Data;
+import lombok.Lombok;
 import org.junit.jupiter.api.*;
 
 import static io.restassured.RestAssured.given;
@@ -51,33 +54,33 @@ public class ServeRestTest extends Hooks {
                 .body("usuarios[0].email", equalTo(email));
     }
 
-//Задание 4
-    @Test
-    @Order(3)
-    public void shouldCreateNewUser(){
-
-        String reqestBody = """
-                {
-                                "nome": "Тайный Покупатель999",
-                                "email": "spy_99@qa.com",
-                                "password": "secret123",
-                                "administrador": "true"
-                    }""";
-
-        userId =
-        given()
-                .contentType("application/json")
-                .body(reqestBody)
-        .when()
-                .post("/usuarios")
-        .then()
-                .statusCode(201)
-                .body("message", equalTo("Cadastro realizado com sucesso"))
-                .body("_id", not(empty()))
-        .extract()
-                .response()
-                .path("_id");
-    }
+////Задание 4
+//    @Test
+//    @Order(3)
+//    public void shouldCreateNewUser(){
+//
+//        String reqestBody = """
+//                {
+//                                "nome": "Тайный Покупатель999",
+//                                "email": "spy_99@qa.com",
+//                                "password": "secret123",
+//                                "administrador": "true"
+//                    }""";
+//
+//        userId =
+//        given()
+//                .contentType("application/json")
+//                .body(reqestBody)
+//        .when()
+//                .post("/usuarios")
+//        .then()
+//                .statusCode(201)
+//                .body("message", equalTo("Cadastro realizado com sucesso"))
+//                .body("_id", not(empty()))
+//        .extract()
+//                .response()
+//                .path("_id");
+//    }
 
 //Задание 5
     @Test
@@ -86,7 +89,7 @@ public class ServeRestTest extends Hooks {
         String reqestBody = """
                 {
                                 "nome": "Обновленный Покупатель999",
-                                "email": "spy_99@qa.com",
+                                "email": "spy_9999@qa.com",
                                 "password": "secret123",
                                 "administrador": "false"
                     }""";
@@ -109,7 +112,7 @@ public class ServeRestTest extends Hooks {
 
         String reqestBody = """
         {
-            "email": "spy_99@qa.com",
+            "email": "spy_9999@qa.com",
                 "password": "secret123"
         }""";
 
@@ -147,4 +150,47 @@ public class ServeRestTest extends Hooks {
                 .statusCode(400)
                 .body("message", equalTo("Usuário não encontrado"));
     }
+    //Задание 7
+    @Test
+    @Order(7)
+    public void shouldGetAllProducts(){
+        given()
+        .when()
+                .get("/produtos")
+        .then()
+                .statusCode(200)
+                .body("quantidade", greaterThan(0))
+                .body("produtos.preco", everyItem(greaterThan(0)))
+                .body("produtos.nome", everyItem(not(emptyOrNullString())))
+                .body("produtos.nome", hasItem("Logitech MX Vertical"));
+    }
+
+    //Бонусное задание
+
+    @Test
+    @Order(3)
+    void shouldCreateUserFromDto() {
+
+
+        Usuario requestBody = new Usuario("Тайный Покупатель999", "spy_9900@qa.com", "secret123","true");
+
+        userId =
+                given()
+                        .contentType("application/json")
+                        .body(requestBody)
+                        .when()
+                        .post("/usuarios")
+                        .then()
+                        .statusCode(201)
+                        .body("message", equalTo("Cadastro realizado com sucesso"))
+                        .body("_id", not(empty()))
+                        .extract()
+                        .response()
+                        .path("_id");
+    }
+
+
+
+
+
 }

@@ -46,6 +46,11 @@ dependencies {
     implementation("io.rest-assured:rest-assured-common:7.0.0")
     // Source: https://mvnrepository.com/artifact/io.rest-assured/rest-assured
     implementation("io.rest-assured:rest-assured:5.3.0")
+
+    // Source: https://mvnrepository.com/artifact/org.projectlombok/lombok
+    testImplementation("org.projectlombok:lombok:1.18.48")
+    // Source: https://mvnrepository.com/artifact/org.projectlombok/lombok
+    implementation("org.projectlombok:lombok:1.18.48")
 }
 
 test {
