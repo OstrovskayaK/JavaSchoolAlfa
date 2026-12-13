@@ -1,4 +1,4 @@
-package homework16.steps;
+package homework.homework16.steps;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
