@@ -1,8 +1,8 @@
-package homework19;
+package homework.homework19;
 
-import homework19.pages.AuthenticationPage;
-import homework19.pages.MainPage;
-import homework19.pages.ResultPage;
+import homework.homework19.pages.AuthenticationPage;
+import homework.homework19.pages.MainPage;
+import homework.homework19.pages.ResultPage;
 import org.junit.jupiter.api.Test;
 
 public class TasteOfUi extends BaseTest {
