@@ -1,4 +1,4 @@
-package homework17.steps;
+package homework.homework17.steps;
 
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeAll;

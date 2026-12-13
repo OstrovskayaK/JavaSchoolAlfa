@@ -1,9 +1,6 @@
-package homework17;
+package homework.homework17;
 
-import homework17.models.Usuario;
-import homework17.steps.Hooks;
-import lombok.Data;
-import lombok.Lombok;
+import homework.homework17.steps.Hooks;
 import org.junit.jupiter.api.*;
 
 import static io.restassured.RestAssured.given;
@@ -54,33 +51,33 @@ public class ServeRestTest extends Hooks {
                 .body("usuarios[0].email", equalTo(email));
     }
 
-////Задание 4
-//    @Test
-//    @Order(3)
-//    public void shouldCreateNewUser(){
-//
-//        String reqestBody = """
-//                {
-//                                "nome": "Тайный Покупатель999",
-//                                "email": "spy_99@qa.com",
-//                                "password": "secret123",
-//                                "administrador": "true"
-//                    }""";
-//
-//        userId =
-//        given()
-//                .contentType("application/json")
-//                .body(reqestBody)
-//        .when()
-//                .post("/usuarios")
-//        .then()
-//                .statusCode(201)
-//                .body("message", equalTo("Cadastro realizado com sucesso"))
-//                .body("_id", not(empty()))
-//        .extract()
-//                .response()
-//                .path("_id");
-//    }
+//Задание 4
+    @Test
+    @Order(3)
+    public void shouldCreateNewUser(){
+
+        String reqestBody = """
+                {
+                                "nome": "Тайный Покупатель999",
+                                "email": "spy_99222@qa.com",
+                                "password": "secret123",
+                                "administrador": "true"
+                    }""";
+
+        userId =
+        given()
+                .contentType("application/json")
+                .body(reqestBody)
+        .when()
+                .post("/usuarios")
+        .then()
+                .statusCode(201)
+                .body("message", equalTo("Cadastro realizado com sucesso"))
+                .body("_id", not(empty()))
+        .extract()
+                .response()
+                .path("_id");
+    }
 
 //Задание 5
     @Test
@@ -167,27 +164,27 @@ public class ServeRestTest extends Hooks {
 
     //Бонусное задание
 
-    @Test
-    @Order(3)
-    void shouldCreateUserFromDto() {
-
-
-        Usuario requestBody = new Usuario("Тайный Покупатель999", "spy_9900@qa.com", "secret123","true");
-
-        userId =
-                given()
-                        .contentType("application/json")
-                        .body(requestBody)
-                        .when()
-                        .post("/usuarios")
-                        .then()
-                        .statusCode(201)
-                        .body("message", equalTo("Cadastro realizado com sucesso"))
-                        .body("_id", not(empty()))
-                        .extract()
-                        .response()
-                        .path("_id");
-    }
+//    @Test
+//    @Order(3)
+//    void shouldCreateUserFromDto() {
+//
+//
+//        Usuario requestBody = new Usuario("Тайный Покупатель999", "spy_9900@qa.com", "secret123","true");
+//
+//        userId =
+//                given()
+//                        .contentType("application/json")
+//                        .body(requestBody)
+//                        .when()
+//                        .post("/usuarios")
+//                        .then()
+//                        .statusCode(201)
+//                        .body("message", equalTo("Cadastro realizado com sucesso"))
+//                        .body("_id", not(empty()))
+//                        .extract()
+//                        .response()
+//                        .path("_id");
+//    }
 
 
 
