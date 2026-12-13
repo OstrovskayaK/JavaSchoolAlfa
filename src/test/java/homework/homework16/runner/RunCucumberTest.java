@@ -1,4 +1,4 @@
-package homework16.runner;
+package homework.homework16.runner;
 
 import io.cucumber.core.options.Constants;
 import org.junit.platform.suite.api.ConfigurationParameter;
