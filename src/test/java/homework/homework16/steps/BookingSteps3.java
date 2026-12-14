@@ -43,10 +43,15 @@ public class BookingSteps3 {
 
 
     //Задание 4
-    @Дано("в ресторане доступны")
+    @Дано("в ресторане доступны столы")
     public void hasAvailableTables(DataTable dataTable) {
 
         List<Map<String, String>> tables = dataTable.asMaps();
         System.out.println(tables);
+    }
+
+    @И("оставляет комментарий")
+    public void оставляетКомментарии(String comment) {
+        System.out.println(comment);
     }
 }
