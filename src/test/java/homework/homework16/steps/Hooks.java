@@ -1,16 +1,17 @@
 package homework.homework16.steps;
 
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
 
 public class Hooks {
-//    @BeforeAll
-//    public void testStart() {
-//        System.out.println("Total booking check");
-//    }
-//
-////    @BeforeEach
+    @Before
+    public void scenarioStart(Scenario scenario) {
+        System.out.println("СТАРТ!  Допустим, " + scenario.getName());
+    }
 
-
-
+    @After
+    public void scenarioFinish(Scenario scenario) {
+        System.out.println("ФИНАЛ!  Допустим, " + scenario.getStatus());
+    }
 }
