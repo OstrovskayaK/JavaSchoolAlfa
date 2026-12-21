@@ -1,4 +1,4 @@
-package homework.homework17.models;
+package ru.alfabank.homework.homework17.models;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

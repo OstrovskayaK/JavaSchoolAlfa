@@ -1,6 +1,6 @@
-package homework.homework17;
+package ru.alfabank.homework.homework17;
 
-import homework.homework17.steps.Hooks;
+import ru.alfabank.homework.homework17.steps.Hooks;
 import org.junit.jupiter.api.*;
 
 import static io.restassured.RestAssured.given;

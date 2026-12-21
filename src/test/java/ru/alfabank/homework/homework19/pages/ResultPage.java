@@ -1,4 +1,4 @@
-package homework.homework19.pages;
+package ru.alfabank.homework.homework19.pages;
 
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;

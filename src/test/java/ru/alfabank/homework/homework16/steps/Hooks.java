@@ -1,4 +1,4 @@
-package homework.homework16.steps;
+package ru.alfabank.homework.homework16.steps;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
