@@ -2,7 +2,7 @@ package ru.alfabank.homework14;
 
 public class Movie {
 
-    String title;
+    private String title;
     double rate;
 
     public Movie(String title, double rate) {

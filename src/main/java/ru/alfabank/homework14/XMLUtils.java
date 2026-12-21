@@ -4,11 +4,12 @@ public class XMLUtils {
 
 
 
-public static String createEmptyElement(String tagNane) {
-    if (tagNane == null || tagNane.isEmpty()){
+public static String createEmptyElement(String tagName) {
+    if (tagName == null || tagName.isEmpty()){
         return "<invalid/>";
     }
-    return "<%s><%s>".formatted(tagNane, tagNane);
-
+//    return "<%s><%s>".formatted(tagName, tagName);
+    return "<" + tagName + "></" + tagName + ">";
 }
+
 }
