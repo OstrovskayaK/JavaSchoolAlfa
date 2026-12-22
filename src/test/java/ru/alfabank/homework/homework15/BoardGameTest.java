@@ -10,12 +10,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BoardGameTest {
 
-    String gameName;
-    int minPlayerAge;
-    double rentalCostForDay;
-    boolean isRented;
-
-
     //
     @Test
     void shouldThrowExceptionForNullName() {
@@ -35,7 +29,7 @@ public class BoardGameTest {
         double rentalCostForDay = 50;
 
         assertThrows(IllegalArgumentException.class, () ->
-                        new ru.alfabank.homework15.BoardGame(gameName, minPlayerAge, rentalCostForDay),
+                        new BoardGame(gameName, minPlayerAge, rentalCostForDay),
                 "Expected Exception for empty value");
     }
 
@@ -46,7 +40,7 @@ public class BoardGameTest {
         double rentalCostForDay = 50;
 
         assertThrows(IllegalArgumentException.class, () ->
-                        new ru.alfabank.homework15.BoardGame(gameName, minPlayerAge, rentalCostForDay),
+                        new BoardGame(gameName, minPlayerAge, rentalCostForDay),
                 "Expected Exception for wrong age");
     }
     @Test
@@ -56,7 +50,7 @@ public class BoardGameTest {
         double rentalCostForDay = 0;
 
         assertThrows(IllegalArgumentException.class, () ->
-                        new ru.alfabank.homework15.BoardGame(gameName, minPlayerAge, rentalCostForDay),
+                        new BoardGame(gameName, minPlayerAge, rentalCostForDay),
                 "Expected Exception for wrong cost");
     }
     @Test
@@ -66,7 +60,7 @@ public class BoardGameTest {
         double rentalCostForDay = -5;
 
         assertThrows(IllegalArgumentException.class, () ->
-                        new ru.alfabank.homework15.BoardGame(gameName, minPlayerAge, rentalCostForDay),
+                        new BoardGame(gameName, minPlayerAge, rentalCostForDay),
                 "Expected Exception for wrong cost");
     }
 

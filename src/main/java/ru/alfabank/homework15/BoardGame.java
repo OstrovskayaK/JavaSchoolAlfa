@@ -1,13 +1,11 @@
 package ru.alfabank.homework15;
 
 public class BoardGame {
-    public BoardGame() {
-    }
 
-    String gameName;
-    int minPlayerAge;
-    double rentalCostForDay;
-    boolean isRented;
+    private String gameName;
+    private int minPlayerAge;
+    private double rentalCostForDay;
+    private boolean isRented;
 
     public BoardGame(String gameName, int minPlayerAge, double rentalCostForDay) {
         if (gameName == null) {
