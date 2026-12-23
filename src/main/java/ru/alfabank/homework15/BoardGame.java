@@ -44,4 +44,8 @@ public class BoardGame {
     public boolean canBeRentedBy(int age) {
         return age >= minPlayerAge;
     }
+
+    public void setRented(boolean rented) {
+        this.isRented = rented;
+    }
 }

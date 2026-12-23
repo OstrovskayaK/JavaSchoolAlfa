@@ -32,4 +32,24 @@ public class GameRental {
         }
         return null;
     }
+
+    public boolean rentGame(String gameName, int customerAge) {
+
+        BoardGame existingGame = findGame(gameName);
+
+        if (existingGame == null) {
+            throw new IllegalArgumentException("Game do not exist");
+        }
+        if (existingGame.isRented()) {
+            return false;
+        }
+
+        if (!existingGame.canBeRentedBy(customerAge)) {
+            return false;
+        }
+
+        existingGame.setRented(true);
+
+        return true;
+    }
 }
