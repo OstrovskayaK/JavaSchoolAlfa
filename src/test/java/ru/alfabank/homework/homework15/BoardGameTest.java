@@ -15,10 +15,10 @@ public class BoardGameTest {
     void shouldThrowExceptionForNullName() {
         String gameName = null;
         int minPlayerAge = 30;
-        double rentalCostForDay = 50;
+        int rentalCostForDay = 50;
 
         assertThrows(IllegalArgumentException.class, () ->
-                        new ru.alfabank.homework15.BoardGame(gameName, minPlayerAge, rentalCostForDay),
+                        new BoardGame(gameName, minPlayerAge, rentalCostForDay),
                 "Expected Exception for null value");
     }
 
@@ -26,7 +26,7 @@ public class BoardGameTest {
     void shouldThrowExceptionForEmptyName() {
         String gameName = "";
         int minPlayerAge = 30;
-        double rentalCostForDay = 50;
+        int rentalCostForDay = 50;
 
         assertThrows(IllegalArgumentException.class, () ->
                         new BoardGame(gameName, minPlayerAge, rentalCostForDay),
@@ -37,7 +37,7 @@ public class BoardGameTest {
     void shouldThrowExceptionForWrongAge() {
         String gameName = "Delta Green";
         int minPlayerAge = -60;
-        double rentalCostForDay = 50;
+        int rentalCostForDay = 50;
 
         assertThrows(IllegalArgumentException.class, () ->
                         new BoardGame(gameName, minPlayerAge, rentalCostForDay),
@@ -47,7 +47,7 @@ public class BoardGameTest {
     void shouldThrowExceptionForZeroCost() {
         String gameName = "Delta Green";
         int minPlayerAge = 20;
-        double rentalCostForDay = 0;
+        int rentalCostForDay = 0;
 
         assertThrows(IllegalArgumentException.class, () ->
                         new BoardGame(gameName, minPlayerAge, rentalCostForDay),
@@ -57,7 +57,7 @@ public class BoardGameTest {
     void shouldThrowExceptionForBelowZeroCost() {
         String gameName = "Delta Green";
         int minPlayerAge = 20;
-        double rentalCostForDay = -5;
+        int rentalCostForDay = -5;
 
         assertThrows(IllegalArgumentException.class, () ->
                         new BoardGame(gameName, minPlayerAge, rentalCostForDay),
@@ -68,7 +68,7 @@ public class BoardGameTest {
     public void createBoardGame () {
         String gameName = "Delta Green";
         int minPlayerAge = 18;
-        double rentalCostForDay = 99;
+        int rentalCostForDay = 99;
 
         BoardGame game = new BoardGame(gameName, minPlayerAge, rentalCostForDay);
 
@@ -89,7 +89,7 @@ public class BoardGameTest {
             })
 void checkPlayerAge(int age, boolean expectedResult){
 
-        BoardGame game = new BoardGame("Delta Green", 18, 99);
+        BoardGame game = new BoardGame("Delta Green", 18 , 99);
 
         boolean result = game.canBeRentedBy(age);
 

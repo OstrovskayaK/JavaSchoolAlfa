@@ -4,10 +4,10 @@ public class BoardGame {
 
     private String gameName;
     private int minPlayerAge;
-    private double rentalCostForDay;
+    private int rentalCostForDay;
     private boolean isRented;
 
-    public BoardGame(String gameName, int minPlayerAge, double rentalCostForDay) {
+    public BoardGame(String gameName, int minPlayerAge, int rentalCostForDay) {
         if (gameName == null) {
             throw new IllegalArgumentException("Game name can't be null");
         }
@@ -33,7 +33,7 @@ public class BoardGame {
         return minPlayerAge;
     }
 
-    public double getRentalCostForDay() {
+    public int getRentalCostForDay() {
         return rentalCostForDay;
     }
 

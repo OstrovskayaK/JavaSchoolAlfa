@@ -1,9 +1,9 @@
-package ru.alfabank.homework.homework15.Hooks;
+package ru.alfabank.homework.homework15.hooks;
 
 import org.junit.jupiter.api.BeforeEach;
 import ru.alfabank.homework15.GameRental;
 
-public class BaseTest {
+public abstract class BaseTest {
 
     protected GameRental rental;
 

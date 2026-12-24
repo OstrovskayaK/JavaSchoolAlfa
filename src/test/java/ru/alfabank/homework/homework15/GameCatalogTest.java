@@ -1,9 +1,8 @@
 package ru.alfabank.homework.homework15;
 
 import org.junit.jupiter.api.Test;
-import ru.alfabank.homework.homework15.Hooks.BaseTest;
+import ru.alfabank.homework.homework15.hooks.BaseTest;
 import ru.alfabank.homework15.BoardGame;
-import ru.alfabank.homework15.GameRental;
 
 import static org.junit.jupiter.api.Assertions.*;
 
